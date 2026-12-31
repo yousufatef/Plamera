@@ -1,0 +1,157 @@
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  inline-size: 100%;
+  min-block-size: 15rem;
+  aspect-ratio: 5 / 4;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 2);
+  background: #eacda0;
+  direction: ltr;
+}
+
+.stage,
+.plane {
+  position: absolute;
+  pointer-events: none;
+}
+
+.stage { inset: 0; }
+.plane { inset: -6%; }
+
+.sky {
+  background: linear-gradient(165deg, #a8bab2 0%, #d5d2b9 39%, #f5deb2 77%);
+}
+
+.sun {
+  position: absolute;
+  top: 20%;
+  left: 18%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe9b7;
+  box-shadow: 0 0 3rem #f8e3ab;
+}
+
+.ridge {
+  position: absolute;
+  inset: 51% -4% 0;
+  background: linear-gradient(165deg, #c1a178, #a78d6c 47%, #7d8062 88%);
+  clip-path: polygon(0 31%, 9% 27%, 22% 15%, 33% 18%, 41% 31%, 51% 35%, 61% 28%, 76% 5%, 86% 3%, 100% 21%, 100% 100%, 0 100%);
+}
+
+.palm {
+  position: absolute;
+  width: 31%;
+  color: #365842;
+  transform: rotate(var(--lean, 0deg));
+  transform-origin: 50% 100%;
+}
+
+.trunk {
+  position: absolute;
+  top: 21%;
+  bottom: 0;
+  left: 43%;
+  width: 16%;
+  background: repeating-linear-gradient(170deg, #ffffff00 0 6px, #362b242e 7px 9px),
+    linear-gradient(90deg, #7c573b, #a78156 45%, #584333);
+  clip-path: polygon(39% 0%, 65% 0%, 66% 23%, 74% 55%, 92% 100%, 5% 100%, 26% 52%, 31% 24%);
+}
+
+.frond {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  width: 51%;
+  height: 15%;
+  border-radius: 0 100% 0 100%;
+  background: repeating-linear-gradient(118deg, #ffffff0c 0 3px, #132d2726 4px 6px), currentColor;
+  clip-path: polygon(0 5%, 30% 0, 53% 11%, 75% 34%, 91% 66%, 100% 100%, 83% 80%, 75% 71%, 72% 75%, 65% 62%, 61% 67%, 54% 54%, 50% 60%, 42% 47%, 38% 52%, 30% 39%, 26% 44%, 16% 29%, 13% 32%);
+  transform-origin: top left;
+}
+
+.westHigh { transform: scaleX(-1) rotate(-42deg) scale(0.92); }
+.westMid { transform: scaleX(-1) rotate(-19deg) scale(1.1); }
+.westLow { transform: scaleX(-1) rotate(10deg) scale(0.88); }
+.up { transform: rotate(-71deg) scale(0.91); }
+.eastHigh { transform: rotate(-43deg) scale(0.97); }
+.eastMid { transform: rotate(-19deg) scale(1.12); }
+.eastLow { transform: rotate(11deg) scale(0.84); }
+
+.crown {
+  position: absolute;
+  top: 19%;
+  left: 45%;
+  width: 10%;
+  height: 6%;
+  border-radius: 50%;
+  background: #75613b;
+}
+
+.distantPalm {
+  --lean: -9deg;
+  bottom: 10%;
+  left: 9%;
+  width: 27%;
+  height: 51%;
+  color: #5b7052;
+}
+
+.sidePalm {
+  --lean: 11deg;
+  bottom: 12%;
+  left: 65%;
+  width: 31%;
+  height: 60%;
+  color: #49634b;
+}
+
+.mainPalm {
+  --lean: -7deg;
+  bottom: 8%;
+  left: 31%;
+  width: 44%;
+  height: 81%;
+  color: #24483a;
+}
+
+.nearPalm {
+  --lean: 10deg;
+  bottom: 5%;
+  left: 5%;
+  width: 34%;
+  height: 57%;
+  color: #365845;
+}
+
+.ground {
+  position: absolute;
+  inset: 79% -8% -5%;
+  background: radial-gradient(ellipse at 36% 150%, #d1a777 10%, transparent 62%),
+    linear-gradient(106deg, #78674e, #ad9267 50%, #817655);
+  clip-path: polygon(0 10%, 19% 26%, 36% 37%, 56% 33%, 75% 18%, 100% 1%, 100% 100%, 0 100%);
+}
+
+@supports (transform-style: preserve-3d) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage {
+      perspective: 56rem;
+      transform-style: preserve-3d;
+    }
+
+    .sky {
+      transform: translate3d(calc(var(--drift-x, 0px) * 0.2), calc(var(--drift-y, 0px) * 0.18), -28px) scale(1.035);
+    }
+
+    .horizon {
+      transform: translate3d(calc(var(--drift-x, 0px) * 0.45), calc(var(--drift-y, 0px) * 0.45), 0);
+    }
+
+    .grove {
+      transform: translate3d(calc(var(--drift-x, 0px) * 0.9), calc(var(--drift-y, 0px) * 0.85), 24px);
+    }
+  }
+}
