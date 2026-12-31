@@ -1,8 +1,7 @@
 export default function HomePage() {
   return (
-    <main
-      id="main-content"
-      className="mx-auto grid min-h-screen max-w-6xl content-center gap-10 px-gutter py-section md:grid-cols-2 md:items-center md:gap-16"
+    <div
+      className="mx-auto grid w-full max-w-6xl content-center gap-10 px-gutter py-section md:grid-cols-2 md:items-center md:gap-16"
     >
       <div>
         <div aria-hidden="true" className="mb-6 h-1 w-12 rounded-full bg-primary" />
@@ -27,6 +26,6 @@ export default function HomePage() {
           العودة إلى بداية الصفحة
         </a>
       </section>
-    </main>
+    </div>
   );
 }
