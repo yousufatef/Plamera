@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { bigint, boolean, check, index, integer, pgEnum, pgTable, text, timestamp, unique } from "drizzle-orm/pg-core";
+import { bigint, boolean, check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, unique, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const residencyStatus = pgEnum("residency_status", ["unverified", "verified", "suspended"]);
 
@@ -20,8 +20,7 @@ export const users = pgTable("users", {
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").notNull().default(false),
   image: text("image"),
-  phoneNumber: text("phone_number").unique(),
-  phoneNumberVerified: boolean("phone_number_verified").default(false),
+  contactPhone: text("phone_number"),
   residencyType: text("residency_type"),
   unitId: text("unit_id").references(() => units.id),
   verificationStatus: residencyStatus("verification_status").notNull().default("unverified"),
@@ -72,7 +71,12 @@ export const userPermissions = pgTable("user_permissions", {
   permission: text("permission").notNull(),
   street: text("street"),
   building: text("building"),
-}, (table) => [index().on(table.userId, table.permission)]);
+}, (table) => [
+  index().on(table.userId, table.permission),
+  uniqueIndex("user_permissions_primary_admin").on(table.permission).where(sql`${table.permission} = 'admins.manage'`),
+  check("primary_admin_global_scope", sql`${table.permission} <> 'admins.manage' or
+    (${table.street} is null and ${table.building} is null)`),
+]);
 
 export const authRateLimits = pgTable("auth_rate_limits", {
   id: text("id").primaryKey(),
@@ -80,3 +84,26 @@ export const authRateLimits = pgTable("auth_rate_limits", {
   count: integer("count").notNull(),
   lastRequest: bigint("last_request", { mode: "number" }).notNull(),
 });
+
+export const accountAccessPurpose = pgEnum("account_access_purpose", [
+  "resident_invite", "admin_invite", "password_reset", "bootstrap_admin",
+]);
+
+export const accountAccessLinks = pgTable("account_access_links", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  purpose: accountAccessPurpose("purpose").notNull(),
+  email: text("email").notNull(),
+  tokenHash: text("token_hash").notNull().unique(),
+  issuerId: text("issuer_id").references(() => users.id),
+  targetUserId: text("target_user_id").references(() => users.id, { onDelete: "cascade" }),
+  requestedPermissions: jsonb("requested_permissions").$type<string[]>().notNull().default([]),
+  issuedAt: timestamp("issued_at", { withTimezone: true }).notNull().defaultNow(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull().default(sql`now() + interval '24 hours'`),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
+}, (table) => [
+  index().on(table.email, table.purpose),
+  index().on(table.issuerId),
+  check("account_access_link_target", sql`(${table.purpose} = 'password_reset') = (${table.targetUserId} is not null)`),
+  check("account_access_link_issuer", sql`(${table.purpose} = 'bootstrap_admin') = (${table.issuerId} is null)`),
+]);

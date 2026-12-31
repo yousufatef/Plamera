@@ -50,7 +50,7 @@ export async function approveResidency(form: FormData) {
 
   await getDatabase().transaction(async (tx) => {
     const [person] = await tx.select().from(users).where(eq(users.id, personId.data)).for("update");
-    if (!person?.unitId || !person.privacyAcceptedAt || !person.phoneNumberVerified || person.verificationStatus !== "unverified") return;
+    if (!person?.unitId || !person.privacyAcceptedAt || person.verificationStatus !== "unverified") return;
     const [unit] = await tx.select().from(units).where(eq(units.id, person.unitId)).for("update");
     if (!unit || !allowsUnit(actor, "residents.verify", unit)) return;
 

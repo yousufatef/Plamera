@@ -5,23 +5,25 @@ import { cache } from "react";
 
 import { getDatabase } from "../db";
 import { userPermissions, users } from "../db/schema/residents";
+import type { DelegatedPermission } from "../features/residents/staff-permissions";
 import { getAuth } from "./auth";
 
-export type StaffPermission = "complaints.manage" | "residents.verify" | "news.publish" | "projects.manage" | "finance.create" | "finance.approve" | "finance.methods";
+export type StaffPermission = DelegatedPermission | "admins.manage";
 
 export const getActor = cache(async () => {
+  const requestHeaders = await headers();
   if (!process.env.DATABASE_URL || !process.env.BETTER_AUTH_SECRET || !process.env.BETTER_AUTH_URL) return null;
-  const session = await getAuth().api.getSession({ headers: await headers() });
+  const session = await getAuth().api.getSession({ headers: requestHeaders });
   if (!session) return null;
   const db = getDatabase();
   const [person] = await db.select({
     id: users.id,
+    email: users.email,
     name: users.name,
     unitId: users.unitId,
     verificationStatus: users.verificationStatus,
-    phoneNumberVerified: users.phoneNumberVerified,
   }).from(users).where(eq(users.id, session.user.id));
-  if (!person?.phoneNumberVerified || person.verificationStatus === "suspended") return null;
+  if (!person || person.verificationStatus === "suspended") return null;
 
   const permissions = await db.select({
     permission: userPermissions.permission,
@@ -29,7 +31,7 @@ export const getActor = cache(async () => {
     building: userPermissions.building,
   }).from(userPermissions).where(eq(userPermissions.userId, person.id));
 
-  return { ...person, permissions };
+  return { ...person, permissions, sessionId: session.session.id };
 });
 
 export async function requireActor() {
@@ -49,6 +51,10 @@ export function hasGlobalPermission(actor: NonNullable<Awaited<ReturnType<typeof
 export function canAccessFinance(actor: NonNullable<Awaited<ReturnType<typeof getActor>>>) {
   return hasGlobalPermission(actor, "finance.create") || hasGlobalPermission(actor, "finance.approve") ||
     hasGlobalPermission(actor, "finance.methods");
+}
+
+export function canManageAccounts(actor: NonNullable<Awaited<ReturnType<typeof getActor>>>) {
+  return hasGlobalPermission(actor, "admins.manage") || hasGlobalPermission(actor, "residents.manage_accounts");
 }
 
 export function allowsUnit(

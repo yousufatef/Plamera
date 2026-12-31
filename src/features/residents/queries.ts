@@ -14,11 +14,10 @@ export async function getPendingResidents() {
   const actor = await requireActor();
   if (!hasPermission(actor, "residents.verify")) return [];
   const rows = await getDatabase().select({
-    id: users.id, name: users.name, residencyType: users.residencyType,
+    id: users.id, name: users.name, residencyType: users.residencyType, contactPhone: users.contactPhone,
     street: units.street, building: units.building, number: units.number,
   }).from(users).innerJoin(units, eq(users.unitId, units.id)).where(and(
     eq(users.verificationStatus, "unverified"),
-    eq(users.phoneNumberVerified, true),
     isNotNull(users.privacyAcceptedAt),
   ));
   return rows.filter((unit) => allowsUnit(actor, "residents.verify", unit));

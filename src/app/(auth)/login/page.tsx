@@ -2,20 +2,24 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
-import { PhoneLogin } from "@/features/residents/components/phone-login";
+import { AuthCard } from "@/features/residents/components/auth-card";
+import { EmailLogin } from "@/features/residents/components/email-login";
 import { getActor } from "@/lib/permissions";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   await connection();
   if (await getActor()) redirect("/portal");
+  const { notice } = await searchParams;
   return (
-    <main className="mx-auto grid min-h-dvh w-full max-w-2xl content-center px-gutter py-section">
-      <Link href="/" className="ui-text-link mb-4 w-fit">حي بالميرا</Link>
-      <section className="rounded-lg border border-border bg-white/55 p-6 sm:p-10" aria-labelledby="login-heading">
-        <h1 id="login-heading" className="text-3xl leading-relaxed font-bold text-primary">الدخول برقم الموبايل</h1>
-        <p className="mt-2 text-muted-foreground">أكد رقمك للمتابعة إلى خدمات السكان.</p>
-        <PhoneLogin />
-      </section>
-    </main>
+    <AuthCard title="تسجيل الدخول" description="ادخل بإيميلك وكلمة المرور لمتابعة حسابك في حي بالميرا.">
+      {(notice === "registered" || notice === "password") && (
+        <p role="status" className="mt-4 rounded-lg bg-muted/60 p-3 text-primary">
+          {notice === "registered" ? "تم إعداد الحساب. سجّل الدخول للمتابعة." : "تم تغيير كلمة المرور وإلغاء الجلسات السابقة. سجّل الدخول مرة أخرى."}
+        </p>
+      )}
+      <EmailLogin />
+      <Link className="ui-text-link mt-3" href="/register">إنشاء حساب ساكن</Link>
+      <p className="mt-2 text-sm text-muted-foreground">لو نسيت كلمة المرور، تواصل مع الشؤون لاستلام رابط استرجاع.</p>
+    </AuthCard>
   );
 }

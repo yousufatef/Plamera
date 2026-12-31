@@ -1,5 +1,4 @@
 import { loadEnvConfig } from "@next/env";
-import { and, eq, isNull } from "drizzle-orm";
 
 import { closeDatabase, getDatabase } from "./index";
 import { complaintHistory, complaints, news, projects } from "./schema/community";
@@ -28,18 +27,15 @@ async function seed() {
 
     await tx.insert(users).values([
       { id: operator, name: "موظف تسجيل المساهمات", email: "operator@palmera.invalid" },
-      { id: reviewer, name: "مسؤول شؤون السكان", email: "reviewer@palmera.invalid",
-        phoneNumber: "+201000000001", phoneNumberVerified: true },
+      { id: reviewer, name: "مسؤول شؤون السكان", email: "reviewer@palmera.invalid" },
       { id: resident, name: "محمود حسن", email: "resident@palmera.invalid", unitId: unit,
-        phoneNumberVerified: true, residencyType: "owner", verificationStatus: "verified",
+        residencyType: "owner", verificationStatus: "verified",
         privacyAcceptedAt: new Date("2026-12-18T09:00:00Z") },
     ]).onConflictDoNothing();
 
-    await tx.update(users).set({ phoneNumber: "+201000000003", phoneNumberVerified: true })
-      .where(and(eq(users.id, operator), isNull(users.phoneNumber)));
-
     await tx.insert(userPermissions).values([
       { id: "palmera-reviewer-residents", userId: reviewer, permission: "residents.verify" },
+      { id: "palmera-reviewer-accounts", userId: reviewer, permission: "residents.manage_accounts" },
       { id: "palmera-reviewer-complaints", userId: reviewer, permission: "complaints.manage" },
       { id: "palmera-reviewer-news", userId: reviewer, permission: "news.publish" },
       { id: "palmera-reviewer-projects", userId: reviewer, permission: "projects.manage" },

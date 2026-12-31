@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { SignOutButton } from "@/features/residents/components/sign-out-button";
-import { canAccessFinance, hasGlobalPermission, hasPermission, requireActor } from "@/lib/permissions";
+import { canAccessFinance, canManageAccounts, hasGlobalPermission, hasPermission, requireActor } from "@/lib/permissions";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const actor = await requireActor();
@@ -12,7 +12,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const canPublish = hasPermission(actor, "news.publish");
   const canFinance = canAccessFinance(actor);
   const canProjects = hasGlobalPermission(actor, "projects.manage");
-  if (!canVerify && !canManage && !canPublish && !canFinance && !canProjects) notFound();
+  const canAccounts = canManageAccounts(actor);
+  if (!canVerify && !canManage && !canPublish && !canFinance && !canProjects && !canAccounts) notFound();
 
   return (
     <div className="min-h-dvh bg-muted/30">
@@ -30,6 +31,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           {canPublish && <Link href="/admin/news" className="ui-text-link">الأخبار</Link>}
           {canProjects && <Link href="/admin/projects" className="ui-text-link">المشروعات</Link>}
           {canFinance && <Link href="/admin/finance" className="ui-text-link">المالية</Link>}
+          {canAccounts && <Link href="/admin/accounts" className="ui-text-link">إدارة الحسابات</Link>}
+          <Link href="/portal/password" className="ui-text-link">كلمة المرور</Link>
           <SignOutButton />
         </nav>
         <main className="min-w-0">{children}</main>

@@ -23,6 +23,7 @@ export default async function AdminResidentsPage() {
               <h2 className="font-semibold text-primary">{resident.name}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{resident.street} · عمارة {resident.building} · وحدة {resident.number}</p>
               {resident.residencyType && <p className="text-sm text-muted-foreground">{labels[resident.residencyType]}</p>}
+              {resident.contactPhone && <p className="mt-1 text-sm text-muted-foreground">للتواصل <bdi>{resident.contactPhone}</bdi></p>}
             </div>
             <form action={approveResidency}>
               <input type="hidden" name="personId" value={resident.id} />

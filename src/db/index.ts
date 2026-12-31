@@ -17,6 +17,8 @@ export function getDatabase() {
   return globalDatabase.palmeraDatabase.db;
 }
 
+export type DatabaseTransaction = Parameters<Parameters<ReturnType<typeof getDatabase>["transaction"]>[0]>[0];
+
 export async function closeDatabase() {
   const connection = globalDatabase.palmeraDatabase;
   delete globalDatabase.palmeraDatabase;
