@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { ListingFilterNav } from "@/components/shared/listing-filter-nav";
 import { NewsCard } from "@/features/news/components/news-card";
-import { NewsCategoryNav } from "@/features/news/components/news-category-nav";
+import { newsCategories } from "@/features/news/demo-news";
 import { getNewsListing } from "@/features/news/queries";
 
 export const metadata: Metadata = { title: "الأخبار | حي بالميرا" };
@@ -17,7 +18,14 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
       <h1 className="text-4xl font-bold text-primary">أخبار الحي</h1>
       <p className="mt-4 text-muted-foreground">محتوى تجريبي</p>
       <div className="mt-8">
-        <NewsCategoryNav category={category} />
+        <ListingFilterNav
+          pathname="/news"
+          queryParam="category"
+          ariaLabel="فلترة الأخبار حسب الفئة"
+          allLabel="كل الأخبار"
+          options={newsCategories}
+          selected={category}
+        />
       </div>
       <section aria-labelledby="news-list-heading" className="mt-6">
         <h2 id="news-list-heading" className="sr-only">نتائج الأخبار</h2>
