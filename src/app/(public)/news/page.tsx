@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 import { ListingFilterNav } from "@/components/shared/listing-filter-nav";
 import { NewsCard } from "@/features/news/components/news-card";
-import { newsCategories } from "@/features/news/demo-news";
+import { newsCategories } from "@/features/news/news-data";
 import { getNewsListing } from "@/features/news/queries";
 
 export const metadata: Metadata = { title: "الأخبار | حي بالميرا" };
@@ -11,12 +11,11 @@ export const metadata: Metadata = { title: "الأخبار | حي بالميرا
 const formatCount = new Intl.NumberFormat("ar-EG");
 
 export default async function NewsPage({ searchParams }: PageProps<"/news">) {
-  const { category, items } = getNewsListing((await searchParams).category);
+  const { category, items } = await getNewsListing((await searchParams).category);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-gutter py-section">
       <h1 className="text-4xl font-bold text-primary">أخبار الحي</h1>
-      <p className="mt-4 text-muted-foreground">محتوى تجريبي</p>
       <div className="mt-8">
         <ListingFilterNav
           pathname="/news"

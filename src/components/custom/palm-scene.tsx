@@ -28,9 +28,12 @@ export function PalmScene() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let pointer: { x: number; y: number } | null = null;
+    let driftX = 0;
+    let driftY = 0;
 
     const update = () => {
       frame = 0;
+      if (reducedMotion.matches) return;
       const bounds = scene.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
 
@@ -38,8 +41,15 @@ export function PalmScene() {
       const x = pointer ? Math.min(1, Math.max(0, (pointer.x - bounds.left) / bounds.width)) - 0.5 : 0;
       const y = pointer ? Math.min(1, Math.max(0, (pointer.y - bounds.top) / bounds.height)) - 0.5 : 0;
 
-      scene.style.setProperty("--drift-x", `${x * 18}px`);
-      scene.style.setProperty("--drift-y", `${(y + progress) * 20}px`);
+      const targetX = x * 24;
+      const targetY = (y + progress) * 24;
+      const moving = Math.abs(targetX - driftX) > 0.08 || Math.abs(targetY - driftY) > 0.08;
+      driftX = moving ? driftX + (targetX - driftX) * 0.18 : targetX;
+      driftY = moving ? driftY + (targetY - driftY) * 0.18 : targetY;
+      scene.style.setProperty("--drift-x", `${driftX}px`);
+      scene.style.setProperty("--drift-y", `${driftY}px`);
+      scene.style.setProperty("--tilt-y", `${driftX * 0.08}deg`);
+      if (moving) schedule();
     };
 
     function schedule() {

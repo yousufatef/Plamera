@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 import { ListingFilterNav } from "@/components/shared/listing-filter-nav";
 import { ProjectCard } from "@/features/projects/components/project-card";
-import { projectStatuses } from "@/features/projects/demo-projects";
+import { projectStatuses } from "@/features/projects/project-data";
 import { getProjectListing } from "@/features/projects/queries";
 
 export const metadata: Metadata = { title: "المشروعات | حي بالميرا" };
@@ -11,12 +11,11 @@ export const metadata: Metadata = { title: "المشروعات | حي بالمي
 const formatCount = new Intl.NumberFormat("ar-EG");
 
 export default async function ProjectsPage({ searchParams }: PageProps<"/projects">) {
-  const { status, items } = getProjectListing((await searchParams).status);
+  const { status, items } = await getProjectListing((await searchParams).status);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-gutter py-section">
       <h1 className="text-4xl font-bold text-primary">مشروعات الحي</h1>
-      <p className="mt-4 text-muted-foreground">محتوى تجريبي</p>
       <div className="mt-8">
         <ListingFilterNav
           pathname="/projects"

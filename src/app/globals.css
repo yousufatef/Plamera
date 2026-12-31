@@ -35,6 +35,15 @@
 }
 
 @layer base {
+  html {
+    scrollbar-width: none;
+    scroll-padding-block-start: 6rem;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
   body {
     @apply bg-background font-sans text-foreground;
   }
@@ -52,11 +61,22 @@
 @layer components {
   .ui-button {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-6 py-2.5 font-semibold text-primary-foreground;
-    transition: background-color var(--motion-fast) var(--motion-easing);
+    transition: background-color var(--motion-fast) var(--motion-easing),
+      box-shadow var(--motion-standard) var(--motion-easing);
   }
 
   .ui-button:hover {
     background-color: var(--primary-hover);
+    box-shadow: 0 8px 20px #24483a30;
+  }
+
+  .ui-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+
+  .ui-field {
+    @apply block min-h-11 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground;
   }
 
   .ui-text-link {
@@ -68,6 +88,61 @@
   .ui-text-link:hover,
   .ui-text-link:focus-visible {
     text-decoration-color: currentColor;
+  }
+
+  .neighborhood-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .neighborhood-hero::before {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -2rem 0;
+    background: radial-gradient(ellipse at 34% 35%, #e5d3b777, transparent 68%);
+    content: "";
+  }
+
+  .neighborhood-card {
+    box-shadow: 0 4px 12px #29251f08;
+    transition: box-shadow var(--motion-standard) var(--motion-easing),
+      border-color var(--motion-standard) var(--motion-easing);
+  }
+
+  .neighborhood-card:hover {
+    border-color: #a59578;
+    box-shadow: 0 12px 30px #29251f10;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .neighborhood-feed > section {
+      animation: section-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+  }
+}
+
+@keyframes section-arrival {
+  from {
+    transform: translateY(18px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (forced-colors: active) {
+  html {
+    scrollbar-width: auto;
   }
 }
 

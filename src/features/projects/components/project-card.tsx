@@ -1,4 +1,4 @@
-import { projectStatuses, type DemoProject } from "../demo-projects";
+import { projectStatuses, type ProjectSummary } from "../project-data";
 import { getFundingPercent } from "../queries";
 
 const percentFormatter = new Intl.NumberFormat("ar-EG", {
@@ -31,14 +31,15 @@ function ProjectProgress({ label, value, fillClass }: { label: string; value: nu
   );
 }
 
-export function ProjectCard({ project }: { project: DemoProject }) {
+export function ProjectCard({ project }: { project: ProjectSummary }) {
   return (
-    <article className="flex h-full flex-col rounded-lg border border-border bg-muted/40 p-5 sm:p-6">
+    <article className="neighborhood-card flex h-full flex-col rounded-lg border border-border bg-muted/35 p-5 sm:p-6">
       <span className="self-start rounded-full bg-muted px-3 py-1 text-sm font-semibold text-primary">
         {projectStatuses[project.status]}
       </span>
       <h3 className="mt-4 text-lg leading-relaxed font-semibold text-primary">{project.title}</h3>
       <p className="mt-2 leading-relaxed text-muted-foreground">{project.summary}</p>
+      {project.latestUpdate && <p className="mt-3 border-s-2 border-primary/40 ps-3 text-sm leading-relaxed">{project.latestUpdate}</p>}
       <div className="mt-auto space-y-4 pt-5">
         <ProjectProgress label="نسبة التمويل" value={getFundingPercent(project)} fillClass="bg-primary" />
         <ProjectProgress label="نسبة التنفيذ" value={project.executionPercent} fillClass="bg-muted-foreground" />

@@ -8,6 +8,8 @@ const navigation = [
   { href: "/", label: "الرئيسية" },
   { href: "/news", label: "الأخبار" },
   { href: "/projects", label: "المشروعات" },
+  { href: "/finance", label: "المالية" },
+  { href: "/portal", label: "حسابي" },
 ] as const;
 
 export function PublicHeader() {
@@ -23,7 +25,7 @@ export function PublicHeader() {
 
   return (
     <header
-      className="border-b border-border"
+      className="sticky top-0 z-10 border-b border-border/70 bg-background/95 backdrop-blur-md"
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) closeMenu();
       }}

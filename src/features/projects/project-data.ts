@@ -6,26 +6,31 @@ export const projectStatuses = {
 
 export type ProjectStatus = keyof typeof projectStatuses;
 
-type DemoContribution = {
+type DevelopmentContribution = {
   amountInPiastres: bigint;
   status: "approved" | "pending" | "rejected";
 };
 
-export type DemoProject = {
+type DevelopmentProject = {
   id: string;
   title: string;
   summary: string;
   status: ProjectStatus;
   targetInPiastres: bigint;
-  contributions: readonly DemoContribution[];
+  contributions: readonly DevelopmentContribution[];
   executionPercent: number;
 };
 
-export const demoProjects: DemoProject[] = [
+export type ProjectSummary = Omit<DevelopmentProject, "contributions"> & {
+  fundedInPiastres: bigint;
+  latestUpdate: string | null;
+};
+
+export const developmentProjects: DevelopmentProject[] = [
   {
     id: "walkway-lighting",
     title: "تحسين إضاءة الممرات",
-    summary: "تركيب وحدات إضاءة جديدة على الممرات بين العمارات ومداخل الحي.",
+    summary: "استبدال ١٢ وحدة إنارة على ممشى العمارات وتركيب مؤقّتات تشغيل. انتهت مراجعة التوصيلات في الممر الشمالي.",
     status: "in_progress",
     targetInPiastres: BigInt(3_000_000),
     contributions: [
@@ -38,7 +43,7 @@ export const demoProjects: DemoProject[] = [
   {
     id: "palm-walk",
     title: "تجديد ممشى النخيل",
-    summary: "تسوية أجزاء من الممشى وتجديد أحواض الزراعة على جانبيه.",
+    summary: "تسوية الرصيف عند مدخل شارع النخيل وتجديد أحواض الزراعة. تبدأ الأعمال قرب الحديقة مع إبقاء ممر للمشاة.",
     status: "in_progress",
     targetInPiastres: BigInt(4_200_000),
     contributions: [
@@ -50,7 +55,7 @@ export const demoProjects: DemoProject[] = [
   {
     id: "entrance-signs",
     title: "تحديث لوحات المداخل",
-    summary: "تركيب لوحات بأسماء الشوارع وأرقام العمارات عند المداخل الرئيسية.",
+    summary: "تم تركيب لوحات بأسماء الشوارع وأرقام العمارات في المدخل الرئيسي ومدخل الحديقة لتسهيل الوصول.",
     status: "completed",
     targetInPiastres: BigInt(1_000_000),
     contributions: [{ amountInPiastres: BigInt(1_040_000), status: "approved" }],

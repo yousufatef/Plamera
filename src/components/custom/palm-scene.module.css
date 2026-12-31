@@ -8,6 +8,7 @@
   border: 1px solid var(--border);
   border-radius: calc(var(--radius) * 2);
   background: #eacda0;
+  box-shadow: 0 1.25rem 3.5rem #44382129;
   direction: ltr;
 }
 
@@ -21,7 +22,8 @@
 .plane { inset: -6%; }
 
 .sky {
-  background: linear-gradient(165deg, #a8bab2 0%, #d5d2b9 39%, #f5deb2 77%);
+  background: radial-gradient(ellipse at 26% 37%, #f9e3af 0%, #f9e3af00 37%),
+    linear-gradient(160deg, #829e97 0%, #ccd0b4 44%, #f5deb2 80%);
 }
 
 .sun {
@@ -151,7 +153,8 @@
     }
 
     .grove {
-      transform: translate3d(calc(var(--drift-x, 0px) * 0.9), calc(var(--drift-y, 0px) * 0.85), 24px);
+      transform: translate3d(calc(var(--drift-x, 0px) * 0.9), calc(var(--drift-y, 0px) * 0.85), 24px)
+        rotateY(var(--tilt-y, 0deg));
     }
   }
 }

@@ -1,13 +1,13 @@
-import { newsCategories, type DemoNews } from "../demo-news";
+import { newsCategories, type NewsItem } from "../news-data";
 
 const dateFormatter = new Intl.DateTimeFormat("ar-EG", {
   dateStyle: "long",
   timeZone: "UTC",
 });
 
-export function NewsCard({ news }: { news: DemoNews }) {
+export function NewsCard({ news }: { news: NewsItem }) {
   return (
-    <article className="h-full rounded-lg border border-border bg-white/40 p-5 sm:p-6">
+    <article className="neighborhood-card h-full rounded-lg border border-border bg-white/55 p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
         <span className="rounded-full bg-muted px-3 py-1 font-semibold text-primary">
           {newsCategories[news.category]}
