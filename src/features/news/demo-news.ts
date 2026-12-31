@@ -1,14 +1,17 @@
-const newsCategories = {
+export const newsCategories = {
   services: "الخدمات",
   events: "الفعاليات",
   announcements: "إعلانات",
+  alerts: "التنبيهات",
 } as const;
+
+export type NewsCategory = keyof typeof newsCategories;
 
 export type DemoNews = {
   id: string;
   title: string;
   summary: string;
-  category: keyof typeof newsCategories;
+  category: NewsCategory;
   publishedAt: string;
 };
 
@@ -46,5 +49,3 @@ const news: DemoNews[] = [
 export const demoNews = news.toSorted((first, second) =>
   second.publishedAt.localeCompare(first.publishedAt),
 );
-
-export { newsCategories };
