@@ -1,0 +1,79 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --background: #fbf7ef;
+  --foreground: #29251f;
+  --primary: #24483a;
+  --primary-foreground: #fbf7ef;
+  --primary-hover: #19392d;
+  --muted: #ede0ca;
+  --muted-foreground: #554b3b;
+  --border: #cfc1a7;
+  --ring: var(--primary);
+  --radius: 1rem;
+  --layout-gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-spacing: clamp(2.5rem, 7vw, 6rem);
+  --motion-fast: 160ms;
+  --motion-standard: 240ms;
+  --motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-arabic), Tahoma, Arial, sans-serif;
+  --font-heading: var(--font-alexandria), Tahoma, Arial, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-section: var(--section-spacing);
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .ui-button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-6 py-2.5 font-semibold text-primary-foreground;
+    transition: background-color var(--motion-fast) var(--motion-easing);
+  }
+
+  .ui-button:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .ui-text-link {
+    @apply inline-flex min-h-11 items-center font-semibold text-primary underline decoration-1 underline-offset-4;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--motion-standard) var(--motion-easing);
+  }
+
+  .ui-text-link:hover,
+  .ui-text-link:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+  }
+}
